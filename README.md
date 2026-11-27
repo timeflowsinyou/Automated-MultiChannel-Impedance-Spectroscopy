@@ -1,10 +1,10 @@
 # Automated Multi-Channel Impedance Spectroscopy
 
-A compact hardware/software platform for automatically measuring complex
-impedance between 14 physical nodes at multiple frequencies. Python coordinates
-a Digilent Analog Discovery 2 (AD2) and an Arduino Mega; two 16:1 analog
-multiplexers route the selected terminals. Fourteen nodes yield 91 unique
-unordered pairs.
+An integrated hardware–software system for automatically measuring complex
+impedance across 14 physical nodes at multiple frequencies. A custom KiCad PCB
+with two ADG1206 multiplexers routes the selected nodes under Arduino Mega 2560
+control. Python coordinates switching and acquisition with a Digilent Analog
+Discovery 2 (AD2). Fourteen nodes yield 91 unique unordered pairs.
 
 > **Review status:** code is statically validated but not re-tested on hardware.
 > The included no-load subset and figure require publication/IP approval before
@@ -27,9 +27,21 @@ Arduino over USB serial. See [the architecture notes](docs/system_architecture.m
 and [software-derived mapping](docs/node_mapping.md). The installed multiplexers
 are confirmed as ADG1206 devices. Their low off capacitance was a design-selection
 criterion: the Analog Devices data sheet specifies typical 1.5 pF source-off and
-11 pF drain-off capacitance at 1 MHz under its ±15 V test conditions. The original
-firmware's `ADG1406` header comment is retained as a documented source-code
-mislabel, not as the fitted part identification.
+11 pF drain-off capacitance at 1 MHz under its ±15 V test conditions.
+
+## Custom Multiplexer PCB & Hardware Design
+
+The two-layer PCB carries two ADG1206BRUZ-REEL7 multiplexers and a 100 kΩ
+reference resistor. The Arduino drives both multiplexer address buses, and the
+AD2 provides excitation and measures the selected path through the PCB.
+
+![Annotated multiplexer PCB showing J1, J2, and J4](hardware/figures/pcb_connector_pinout.png)
+
+![System wiring for the PC, Arduino, AD2, multiplexer PCB, sensor network, and external supply](hardware/figures/system_wiring.svg)
+
+- [Hardware guide](hardware/README.md) for fabrication, assembly, and operation
+- [KiCad sources](hardware/kicad/) and [Gerber and drill archive](hardware/fabrication/Fabrication_100k.zip)
+- [Bill of materials](hardware/bom.csv) and [connector pinout](hardware/connector_pinout.md)
 
 ## Sensor network and node selection
 
@@ -106,6 +118,16 @@ python scripts/plot_no_load_spectrum.py
 - Full 91-pair and configurable subset acquisition
 - Multi-frequency magnitude/phase and complex impedance export
 - Provenance-tracked, reproducible measured-data visualization
+
+## Repository structure
+
+- [`acquisition/`](acquisition/) — Python acquisition and WaveForms control
+- [`firmware/`](firmware/) — Arduino Mega multiplexer controller
+- [`hardware/`](hardware/) — hardware guide, KiCad sources, fabrication archive, BOM, pinout, and figures
+- [`docs/`](docs/) — system architecture, node mapping, and extraction audit
+- [`examples/`](examples/) — no-load measurement data
+- [`scripts/`](scripts/) — example data extraction and plotting
+- [`media/`](media/) — experimental setup photograph and impedance spectrum
 
 ## Limitations and publication safety
 

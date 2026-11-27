@@ -3,3 +3,28 @@ __pycache__/
 .venv/
 measurements/
 *.ino.*
+
+# KiCad local state and auto-generated backups
+*.kicad_prl
+~*.lck
+*-backups/
+fp-info-cache
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.sch-bak
+*.bak
+_autosave-*
+Thumbs.db
+
+# Original local hardware handoff and temporary files
+/Github_KiCad/
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*

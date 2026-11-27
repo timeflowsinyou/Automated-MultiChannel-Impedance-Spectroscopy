@@ -20,9 +20,8 @@ buses. This is software-derived evidence, not an independent wiring inspection.
 | 13 | 12 | 12 |
 | 14 | 13 | 13 |
 
-The source sketch calls the devices **ADG1406**, while the project description
-calls them **ADG1206**. Both are 16:1 multiplexers with four address inputs, but
-the fitted part number, enable polarity, and physical wiring must be confirmed
-before publication or hardware use. The extracted code preserves source GPIOs:
+The confirmed fitted devices are **ADG1206BRUZ-REEL7**. See the
+[connector pinout](../hardware/connector_pinout.md) for the PCB connections.
+The controller uses these GPIOs:
 master enable 25, master A0–A3 27/29/31/33; slave enable 35, slave A0–A3
 37/39/41/43. Both enable outputs are driven HIGH in the source.

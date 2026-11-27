@@ -1,0 +1,8 @@
+reference_designators,board_positions,quantity_to_fit,assembly_status,description,nominal_value,manufacturer_part_number,kicad_footprint,notes
+"S1, S2",2,2,Fit,16-channel analog multiplexer,Unspecified,ADG1206BRUZ-REEL7,Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm,Analog Devices. Use the confirmed assembly part number.
+R1,1,1,Fit,Reference resistor,100 kΩ,Unspecified,Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical,PCB uses a socket footprint. Resistor tolerance and power rating are unspecified.
+C1,1,0,DNP,Optional capacitor,Unspecified,Unspecified,Capacitor_THT:CP_Radial_D5.0mm_P2.50mm,Leave the position open.
+"C2, C3, C4, C5",4,4,Fit,Supply decoupling capacitor,100 nF,Unspecified,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,Value from confirmed assembly. Voltage rating and dielectric are unspecified.
+J1,1,1,Fit,Horizontal two-position terminal block with 5.08 mm pitch,Unspecified,Unspecified,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Footprint identifies the Phoenix MKDS family. Installed part number is unspecified.
+J2,1,1,Fit,Vertical single-row 20-pin header with 2.54 mm pitch,Unspecified,Unspecified,Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical,Installed part number is unspecified.
+J4,1,1,Fit,Vertical single-row 10-pin header with 2.54 mm pitch,Unspecified,Unspecified,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,Installed part number is unspecified.

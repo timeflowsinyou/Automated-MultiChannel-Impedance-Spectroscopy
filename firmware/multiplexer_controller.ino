@@ -1,6 +1,6 @@
 // Arduino Mega controller extracted from the working dual-MUX firmware.
 // Protocol: N<master>,<slave>\n, where 1 <= master < slave <= 14.
-// Source labels the hardware ADG1406; confirm ADG1206 vs ADG1406 on the bench.
+// The PCB uses two ADG1206BRUZ-REEL7 analog multiplexers.
 
 constexpr uint8_t MASTER_ENABLE = 25;
 constexpr uint8_t SLAVE_ENABLE = 35;
